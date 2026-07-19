@@ -1,0 +1,92 @@
+/**
+ * Generic EMI calculator wiring: reads the form, calls the backend API,
+ * and renders the response. No loan math lives here on purpose —
+ * all calculation happens server-side.
+ */
+function formatCurrency(value) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function initEmiCalculator({ formId, endpoint }) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+
+  const unitButtons = form.querySelectorAll("[data-tenure-unit]");
+  const tenureUnitInput = form.querySelector('input[name="tenure_unit"]');
+  const errorEl = form.querySelector(".error-message");
+  const resultsEl = document.getElementById(`${formId}-results`);
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  unitButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      unitButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      tenureUnitInput.value = btn.dataset.tenureUnit;
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorEl.textContent = "";
+
+    const payload = {
+      principal: Number(form.principal.value),
+      annual_rate: Number(form.annual_rate.value),
+      tenure: Number(form.tenure.value),
+      tenure_unit: tenureUnitInput.value,
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Calculating…";
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.detail?.[0]?.msg || "Please check your inputs and try again.");
+      }
+
+      const data = await response.json();
+      renderResults(resultsEl, data);
+    } catch (err) {
+      errorEl.textContent = err.message;
+      resultsEl.classList.remove("is-visible");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Calculate EMI";
+    }
+  });
+}
+
+function renderResults(container, data) {
+  container.querySelector('[data-field="emi"]').textContent = formatCurrency(data.emi);
+  container.querySelector('[data-field="total_interest"]').textContent = formatCurrency(data.total_interest);
+  container.querySelector('[data-field="total_payment"]').textContent = formatCurrency(data.total_payment);
+
+  const tbody = container.querySelector("tbody");
+  tbody.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  data.schedule.forEach((row) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${row.month}</td>
+      <td>${formatCurrency(row.principal_component)}</td>
+      <td>${formatCurrency(row.interest_component)}</td>
+      <td>${formatCurrency(row.balance)}</td>
+    `;
+    fragment.appendChild(tr);
+  });
+  tbody.appendChild(fragment);
+
+  container.classList.add("is-visible");
+  container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
