@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://example.com/home-loan-emi-calculator.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,10 +63,14 @@
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
         Loan EMI Calculators
       </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="/car-loan-emi-calculator.html">Car Loan</a>
-        <a href="/home-loan-emi-calculator.html" aria-current="page">Home Loan</a>
-      </nav>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/car-loan-emi-calculator.html">Car Loan</a>
+          <a href="/home-loan-emi-calculator.html" aria-current="page">Home Loan</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
     </div>
   </header>
 
@@ -84,7 +88,7 @@
           <h2>Loan details</h2>
           <form id="home-loan-form" novalidate>
             <div class="field">
-              <label for="home-principal">Home price / loan amount (₹)</label>
+              <label for="home-principal">Home price / loan amount</label>
               <input type="number" id="home-principal" name="principal" min="1" step="1" value="4000000" required />
             </div>
             <div class="field">
@@ -171,7 +175,9 @@
     </div>
   </footer>
 
-  <script src="/js/calculator.js" defer></script>
+  <script src="/js/currencies.js?v=2" defer></script>
+  <script src="/js/currency.js?v=2" defer></script>
+  <script src="/js/calculator.js?v=2" defer></script>
   <script defer>
     document.addEventListener("DOMContentLoaded", () => {
       initEmiCalculator({ formId: "home-loan-form", endpoint: "/api/home-loan/emi" });

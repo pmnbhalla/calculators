@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://example.com/" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,10 +29,14 @@
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
         Loan EMI Calculators
       </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="/car-loan-emi-calculator.html">Car Loan</a>
-        <a href="/home-loan-emi-calculator.html">Home Loan</a>
-      </nav>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/car-loan-emi-calculator.html">Car Loan</a>
+          <a href="/home-loan-emi-calculator.html">Home Loan</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
     </div>
   </header>
 
@@ -64,5 +68,8 @@
       <p>&copy; 2026 Loan EMI Calculators. Figures are estimates for planning purposes only.</p>
     </div>
   </footer>
+
+  <script src="/js/currencies.js?v=2" defer></script>
+  <script src="/js/currency.js?v=2" defer></script>
 </body>
 </html>

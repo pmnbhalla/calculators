@@ -4,11 +4,17 @@
  * all calculation happens server-side.
  */
 function formatCurrency(value) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(value);
+  const currency = (typeof getStoredCurrency === "function" && getStoredCurrency()) || "USD";
+  try {
+    return new Intl.NumberFormat(navigator.language || "en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).format(value);
+  } catch {
+    // Unlikely: an unrecognized currency code slipped through.
+    return `${currency} ${Math.round(value).toLocaleString()}`;
+  }
 }
 
 function initEmiCalculator({ formId, endpoint }) {
@@ -20,6 +26,7 @@ function initEmiCalculator({ formId, endpoint }) {
   const errorEl = form.querySelector(".error-message");
   const resultsEl = document.getElementById(`${formId}-results`);
   const submitBtn = form.querySelector('button[type="submit"]');
+  let lastResult = null;
 
   unitButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -27,6 +34,10 @@ function initEmiCalculator({ formId, endpoint }) {
       btn.setAttribute("aria-pressed", "true");
       tenureUnitInput.value = btn.dataset.tenureUnit;
     });
+  });
+
+  window.addEventListener("currencychange", () => {
+    if (lastResult) renderResults(resultsEl, lastResult);
   });
 
   form.addEventListener("submit", async (event) => {
@@ -56,6 +67,7 @@ function initEmiCalculator({ formId, endpoint }) {
       }
 
       const data = await response.json();
+      lastResult = data;
       renderResults(resultsEl, data);
     } catch (err) {
       errorEl.textContent = err.message;
