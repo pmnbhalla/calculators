@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://example.com/car-loan-emi-calculator.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/style.css?v=3" />
+  <link rel="stylesheet" href="/css/style.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,8 +65,7 @@
       </a>
       <div class="header-controls">
         <nav class="main-nav" aria-label="Primary">
-          <a href="/car-loan-emi-calculator.html" aria-current="page">Car Loan</a>
-          <a href="/home-loan-emi-calculator.html">Home Loan</a>
+          <a href="/">All Calculators</a>
         </nav>
         <label class="visually-hidden" for="currency-select">Currency</label>
         <select id="currency-select" class="currency-select" data-currency-select></select>
@@ -166,14 +165,8 @@
       </section>
 
       <section class="info-section">
-        <h2>Other calculators</h2>
-        <div class="tool-card-grid">
-          <a class="tool-card" href="/home-loan-emi-calculator.html">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg>
-            <h2>Home Loan EMI</h2>
-            <p class="visually-hidden">Estimate your monthly home loan installment and see how much interest you'll pay over time.</p>
-          </a>
-        </div>
+        <h2 class="section-label">More calculators</h2>
+        <div class="tool-card-grid" data-tool-grid="car-loan-emi"></div>
       </section>
 
       <div class="ad-slot banner">Banner ad slot — 728×90</div>
@@ -186,12 +179,14 @@
     </div>
   </footer>
 
-  <script src="/js/currencies.js?v=3" defer></script>
-  <script src="/js/currency.js?v=3" defer></script>
-  <script src="/js/calculator.js?v=3" defer></script>
+  <script src="/js/currencies.js?v=4" defer></script>
+  <script src="/js/currency.js?v=4" defer></script>
+  <script src="/js/calculator.js?v=4" defer></script>
+  <script src="/js/tools.js?v=4" defer></script>
   <script defer>
     document.addEventListener("DOMContentLoaded", () => {
       initEmiCalculator({ formId: "car-loan-form", endpoint: "/api/car-loan/emi" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"), { exclude: "car-loan-emi" });
     });
   </script>
 </body>

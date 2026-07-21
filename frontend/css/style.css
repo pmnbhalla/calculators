@@ -424,6 +424,15 @@ tbody td {
   padding: 20px;
 }
 
+h2.section-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 32px 0 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
 .hub-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

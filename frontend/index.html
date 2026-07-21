@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://example.com/" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/style.css?v=3" />
+  <link rel="stylesheet" href="/css/style.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,8 +31,7 @@
       </a>
       <div class="header-controls">
         <nav class="main-nav" aria-label="Primary">
-          <a href="/car-loan-emi-calculator.html">Car Loan</a>
-          <a href="/home-loan-emi-calculator.html">Home Loan</a>
+          <a href="/" aria-current="page">Finance &amp; Money</a>
         </nav>
         <label class="visually-hidden" for="currency-select">Currency</label>
         <select id="currency-select" class="currency-select" data-currency-select></select>
@@ -106,19 +105,8 @@
         <a href="/home-loan-emi-calculator.html">Home Loan EMI Calculator</a>.
       </p>
 
-      <h2 style="font-size: 0.95rem; color: var(--color-muted); margin: 32px 0 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;">More calculators</h2>
-      <div class="tool-card-grid">
-        <a class="tool-card" href="/car-loan-emi-calculator.html">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
-          <h2>Car Loan EMI</h2>
-          <p class="visually-hidden">Estimate your monthly car loan installment based on price, interest rate, and tenure.</p>
-        </a>
-        <a class="tool-card" href="/home-loan-emi-calculator.html">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg>
-          <h2>Home Loan EMI</h2>
-          <p class="visually-hidden">Estimate your monthly home loan installment and see how much interest you'll pay over time.</p>
-        </a>
-      </div>
+      <h2 class="section-label">All calculators</h2>
+      <div class="tool-card-grid" data-tool-grid></div>
 
       <div class="ad-slot banner">Banner ad slot — 728×90</div>
     </div>
@@ -130,12 +118,14 @@
     </div>
   </footer>
 
-  <script src="/js/currencies.js?v=3" defer></script>
-  <script src="/js/currency.js?v=3" defer></script>
-  <script src="/js/calculator.js?v=3" defer></script>
+  <script src="/js/currencies.js?v=4" defer></script>
+  <script src="/js/currency.js?v=4" defer></script>
+  <script src="/js/calculator.js?v=4" defer></script>
+  <script src="/js/tools.js?v=4" defer></script>
   <script defer>
     document.addEventListener("DOMContentLoaded", () => {
       initEmiCalculator({ formId: "hub-emi-form", endpoint: "/api/car-loan/emi" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"));
     });
   </script>
 </body>
