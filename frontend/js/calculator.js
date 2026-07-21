@@ -85,19 +85,21 @@ function renderResults(container, data) {
   container.querySelector('[data-field="total_payment"]').textContent = formatCurrency(data.total_payment);
 
   const tbody = container.querySelector("tbody");
-  tbody.innerHTML = "";
-  const fragment = document.createDocumentFragment();
-  data.schedule.forEach((row) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${row.month}</td>
-      <td>${formatCurrency(row.principal_component)}</td>
-      <td>${formatCurrency(row.interest_component)}</td>
-      <td>${formatCurrency(row.balance)}</td>
-    `;
-    fragment.appendChild(tr);
-  });
-  tbody.appendChild(fragment);
+  if (tbody) {
+    tbody.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    data.schedule.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row.month}</td>
+        <td>${formatCurrency(row.principal_component)}</td>
+        <td>${formatCurrency(row.interest_component)}</td>
+        <td>${formatCurrency(row.balance)}</td>
+      `;
+      fragment.appendChild(tr);
+    });
+    tbody.appendChild(fragment);
+  }
 
   container.classList.add("is-visible");
   container.scrollIntoView({ behavior: "smooth", block: "nearest" });
