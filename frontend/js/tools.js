@@ -65,6 +65,22 @@ const CALCULATOR_TOOLS = [
     icon: "percentBadge",
     group: "Loans & EMI",
   },
+  {
+    slug: "compound-interest",
+    title: "Compound Interest",
+    description: "See how a lump-sum investment grows over time with your choice of compounding frequency.",
+    href: "/compound-interest-calculator.html",
+    icon: "trendingUp",
+    group: "Investing & Retirement",
+  },
+  {
+    slug: "sip",
+    title: "SIP Calculator",
+    description: "Estimate the future value of a monthly systematic investment plan.",
+    href: "/sip-calculator.html",
+    icon: "repeat",
+    group: "Investing & Retirement",
+  },
 ];
 
 function renderToolGrid(container, { exclude } = {}) {
