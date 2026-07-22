@@ -81,6 +81,14 @@ const CALCULATOR_TOOLS = [
     icon: "repeat",
     group: "Investing & Retirement",
   },
+  {
+    slug: "retirement",
+    title: "Retirement Calculator",
+    description: "Project your retirement corpus and estimate a sustainable monthly pension.",
+    href: "/retirement-calculator.html",
+    icon: "piggyBank",
+    group: "Investing & Retirement",
+  },
 ];
 
 function renderToolGrid(container, { exclude } = {}) {
