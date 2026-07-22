@@ -236,6 +236,36 @@ a {
   flex-shrink: 0;
 }
 
+.converter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.converter-row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-top: 22px;
+  border: 0.5px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background: var(--color-bg-accent);
+}
+
 .unit-toggle button {
   border: none;
   background: var(--color-bg);

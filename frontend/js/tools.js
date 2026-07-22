@@ -89,6 +89,14 @@ const CALCULATOR_TOOLS = [
     icon: "piggyBank",
     group: "Investing & Retirement",
   },
+  {
+    slug: "currency-converter",
+    title: "Currency Converter",
+    description: "Convert between currencies using live exchange rates.",
+    href: "/currency-converter.html",
+    icon: "swap",
+    group: "Everyday",
+  },
 ];
 
 function renderToolGrid(container, { exclude } = {}) {
