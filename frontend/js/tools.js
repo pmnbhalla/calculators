@@ -97,6 +97,14 @@ const CALCULATOR_TOOLS = [
     icon: "swap",
     group: "Everyday",
   },
+  {
+    slug: "credit-card-payoff",
+    title: "Credit Card Payoff",
+    description: "Find out how long it takes to pay off your credit card balance and how much interest you'll pay.",
+    href: "/credit-card-payoff-calculator.html",
+    icon: "creditCard",
+    group: "Loans & EMI",
+  },
 ];
 
 function renderToolGrid(container, { exclude } = {}) {
