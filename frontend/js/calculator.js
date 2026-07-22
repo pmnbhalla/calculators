@@ -17,17 +17,9 @@ function formatCurrency(value) {
   }
 }
 
-function initEmiCalculator({ formId, endpoint }) {
-  const form = document.getElementById(formId);
-  if (!form) return;
-
+function wireTenureToggle(form) {
   const unitButtons = form.querySelectorAll("[data-tenure-unit]");
   const tenureUnitInput = form.querySelector('input[name="tenure_unit"]');
-  const errorEl = form.querySelector(".error-message");
-  const resultsEl = document.getElementById(`${formId}-results`);
-  const submitBtn = form.querySelector('button[type="submit"]');
-  let lastResult = null;
-
   unitButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       unitButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -35,6 +27,43 @@ function initEmiCalculator({ formId, endpoint }) {
       tenureUnitInput.value = btn.dataset.tenureUnit;
     });
   });
+}
+
+function apiErrorMessage(body) {
+  const detail = body?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+  return "Please check your inputs and try again.";
+}
+
+function renderScheduleTable(tbody, schedule) {
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  schedule.forEach((row) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${row.month}</td>
+      <td>${formatCurrency(row.principal_component)}</td>
+      <td>${formatCurrency(row.interest_component)}</td>
+      <td>${formatCurrency(row.balance)}</td>
+    `;
+    fragment.appendChild(tr);
+  });
+  tbody.appendChild(fragment);
+}
+
+function initEmiCalculator({ formId, endpoint }) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+
+  const tenureUnitInput = form.querySelector('input[name="tenure_unit"]');
+  const errorEl = form.querySelector(".error-message");
+  const resultsEl = document.getElementById(`${formId}-results`);
+  const submitBtn = form.querySelector('button[type="submit"]');
+  let lastResult = null;
+
+  wireTenureToggle(form);
 
   window.addEventListener("currencychange", () => {
     if (lastResult) renderResults(resultsEl, lastResult);
@@ -63,7 +92,7 @@ function initEmiCalculator({ formId, endpoint }) {
 
       if (!response.ok) {
         const body = await response.json().catch(() => null);
-        throw new Error(body?.detail?.[0]?.msg || "Please check your inputs and try again.");
+        throw new Error(apiErrorMessage(body));
       }
 
       const data = await response.json();
@@ -84,22 +113,7 @@ function renderResults(container, data) {
   container.querySelector('[data-field="total_interest"]').textContent = formatCurrency(data.total_interest);
   container.querySelector('[data-field="total_payment"]').textContent = formatCurrency(data.total_payment);
 
-  const tbody = container.querySelector("tbody");
-  if (tbody) {
-    tbody.innerHTML = "";
-    const fragment = document.createDocumentFragment();
-    data.schedule.forEach((row) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${row.month}</td>
-        <td>${formatCurrency(row.principal_component)}</td>
-        <td>${formatCurrency(row.interest_component)}</td>
-        <td>${formatCurrency(row.balance)}</td>
-      `;
-      fragment.appendChild(tr);
-    });
-    tbody.appendChild(fragment);
-  }
+  renderScheduleTable(container.querySelector("tbody"), data.schedule);
 
   container.classList.add("is-visible");
   container.scrollIntoView({ behavior: "smooth", block: "nearest" });

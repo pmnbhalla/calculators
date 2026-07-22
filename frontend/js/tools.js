@@ -49,6 +49,22 @@ const CALCULATOR_TOOLS = [
     icon: "home",
     group: "Loans & EMI",
   },
+  {
+    slug: "personal-loan-emi",
+    title: "Personal Loan EMI",
+    description: "Estimate your monthly personal loan installment based on amount, interest rate, and tenure.",
+    href: "/personal-loan-emi-calculator.html",
+    icon: "cash",
+    group: "Loans & EMI",
+  },
+  {
+    slug: "mortgage",
+    title: "Mortgage Calculator",
+    description: "Estimate your full monthly mortgage payment including taxes, insurance, PMI, and HOA.",
+    href: "/mortgage-calculator.html",
+    icon: "percentBadge",
+    group: "Loans & EMI",
+  },
 ];
 
 function renderToolGrid(container, { exclude } = {}) {

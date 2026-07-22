@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.responses import Response
 from starlette.types import Scope
 
-from app.routers import geo, loans
+from app.routers import geo, loans, mortgage
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
 
@@ -14,6 +14,7 @@ app = FastAPI(title="Loan EMI Calculators", docs_url="/api/docs", openapi_url="/
 app.add_middleware(GZipMiddleware, minimum_size=500)
 app.include_router(loans.router)
 app.include_router(geo.router)
+app.include_router(mortgage.router)
 
 
 class CachedStaticFiles(StaticFiles):
