@@ -2,7 +2,8 @@
  * Registry of every calculator on the site, plus a small inline-SVG icon set.
  * Drives the hub grid and the "More calculators" section on every page, so
  * adding a new tool is a one-line registry entry rather than editing markup
- * on every page.
+ * on every page. `category` is the top-level section (Finance & Money,
+ * Health & Fitness, ...); `group` is a finer-grained label within it.
  */
 const TOOL_ICON_PATHS = {
   calculator:
@@ -25,6 +26,16 @@ const TOOL_ICON_PATHS = {
     '<path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/>',
   creditCard:
     '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>',
+  scale:
+    '<rect x="3" y="13" width="18" height="8" rx="2"/><circle cx="12" cy="17" r="1.5"/><path d="M8 13a4 4 0 0 1 8 0"/>',
+  flame:
+    '<path d="M12 21c4 0 7-2.5 7-6.5 0-3-2-5-3-6 .3 2-1 3-2 2 .5-3-1-5-3-6-.5 3-3 4-4 7-1 2-1 4 0 6 .5 1 2 3.5 5 3.5z"/>',
+  calendar:
+    '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  ruler:
+    '<rect x="3" y="7" width="18" height="10" rx="2"/><line x1="7" y1="7" x2="7" y2="11"/><line x1="11" y1="7" x2="11" y2="11"/><line x1="15" y1="7" x2="15" y2="11"/><line x1="19" y1="7" x2="19" y2="11"/>',
+  droplet:
+    '<path d="M12 3c4 5 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 3-7 7-12z"/>',
 };
 
 function toolIconSvg(name, size = 22) {
@@ -39,6 +50,7 @@ const CALCULATOR_TOOLS = [
     description: "Estimate your monthly car loan installment based on price, interest rate, and tenure.",
     href: "/car-loan-emi-calculator.html",
     icon: "car",
+    category: "Finance & Money",
     group: "Loans & EMI",
   },
   {
@@ -47,6 +59,7 @@ const CALCULATOR_TOOLS = [
     description: "Estimate your monthly home loan installment and see how much interest you'll pay over time.",
     href: "/home-loan-emi-calculator.html",
     icon: "home",
+    category: "Finance & Money",
     group: "Loans & EMI",
   },
   {
@@ -55,6 +68,7 @@ const CALCULATOR_TOOLS = [
     description: "Estimate your monthly personal loan installment based on amount, interest rate, and tenure.",
     href: "/personal-loan-emi-calculator.html",
     icon: "cash",
+    category: "Finance & Money",
     group: "Loans & EMI",
   },
   {
@@ -63,6 +77,7 @@ const CALCULATOR_TOOLS = [
     description: "Estimate your full monthly mortgage payment including taxes, insurance, PMI, and HOA.",
     href: "/mortgage-calculator.html",
     icon: "percentBadge",
+    category: "Finance & Money",
     group: "Loans & EMI",
   },
   {
@@ -71,6 +86,7 @@ const CALCULATOR_TOOLS = [
     description: "See how a lump-sum investment grows over time with your choice of compounding frequency.",
     href: "/compound-interest-calculator.html",
     icon: "trendingUp",
+    category: "Finance & Money",
     group: "Investing & Retirement",
   },
   {
@@ -79,6 +95,7 @@ const CALCULATOR_TOOLS = [
     description: "Estimate the future value of a monthly systematic investment plan.",
     href: "/sip-calculator.html",
     icon: "repeat",
+    category: "Finance & Money",
     group: "Investing & Retirement",
   },
   {
@@ -87,6 +104,7 @@ const CALCULATOR_TOOLS = [
     description: "Project your retirement corpus and estimate a sustainable monthly pension.",
     href: "/retirement-calculator.html",
     icon: "piggyBank",
+    category: "Finance & Money",
     group: "Investing & Retirement",
   },
   {
@@ -95,6 +113,7 @@ const CALCULATOR_TOOLS = [
     description: "Convert between currencies using live exchange rates.",
     href: "/currency-converter.html",
     icon: "swap",
+    category: "Finance & Money",
     group: "Everyday",
   },
   {
@@ -103,21 +122,89 @@ const CALCULATOR_TOOLS = [
     description: "Find out how long it takes to pay off your credit card balance and how much interest you'll pay.",
     href: "/credit-card-payoff-calculator.html",
     icon: "creditCard",
+    category: "Finance & Money",
     group: "Loans & EMI",
+  },
+  {
+    slug: "bmi",
+    title: "BMI Calculator",
+    description: "Calculate your Body Mass Index and see which weight category it falls into.",
+    href: "/bmi-calculator.html",
+    icon: "scale",
+    category: "Health & Fitness",
+    group: "Health & Fitness",
+  },
+  {
+    slug: "calorie-tdee",
+    title: "Calorie / TDEE Calculator",
+    description: "Estimate your daily calorie needs based on your body stats and activity level.",
+    href: "/calorie-tdee-calculator.html",
+    icon: "flame",
+    category: "Health & Fitness",
+    group: "Health & Fitness",
+  },
+  {
+    slug: "pregnancy-due-date",
+    title: "Pregnancy Due Date",
+    description: "Estimate your due date and current gestational age from your last menstrual period.",
+    href: "/pregnancy-due-date-calculator.html",
+    icon: "calendar",
+    category: "Health & Fitness",
+    group: "Health & Fitness",
+  },
+  {
+    slug: "body-fat",
+    title: "Body Fat Percentage",
+    description: "Estimate your body fat percentage using the US Navy circumference method.",
+    href: "/body-fat-calculator.html",
+    icon: "ruler",
+    category: "Health & Fitness",
+    group: "Health & Fitness",
+  },
+  {
+    slug: "water-intake",
+    title: "Water Intake Calculator",
+    description: "Estimate your recommended daily water intake based on weight and activity.",
+    href: "/water-intake-calculator.html",
+    icon: "droplet",
+    category: "Health & Fitness",
+    group: "Health & Fitness",
   },
 ];
 
-function renderToolGrid(container, { exclude } = {}) {
-  if (!container) return;
-  const tools = CALCULATOR_TOOLS.filter((tool) => tool.slug !== exclude);
-  container.innerHTML = tools
-    .map(
-      (tool) => `
+function toolTileHtml(tool) {
+  return `
     <a class="tool-card" href="${tool.href}">
       ${toolIconSvg(tool.icon)}
       <h2>${tool.title}</h2>
       <p class="visually-hidden">${tool.description}</p>
-    </a>`
-    )
+    </a>`;
+}
+
+/**
+ * Renders a flat grid, defaulting to tools in the same category as the
+ * excluded (current-page) tool -- pass `category` explicitly to override.
+ */
+function renderToolGrid(container, { exclude, category } = {}) {
+  if (!container) return;
+  const currentTool = CALCULATOR_TOOLS.find((tool) => tool.slug === exclude);
+  const targetCategory = category || currentTool?.category;
+  const tools = CALCULATOR_TOOLS.filter(
+    (tool) => tool.slug !== exclude && (!targetCategory || tool.category === targetCategory)
+  );
+  container.innerHTML = tools.map(toolTileHtml).join("");
+}
+
+/** Renders every tool grouped under a heading per category. */
+function renderGroupedToolGrid(container) {
+  if (!container) return;
+  const categories = [...new Set(CALCULATOR_TOOLS.map((tool) => tool.category))];
+  container.innerHTML = categories
+    .map((category) => {
+      const tools = CALCULATOR_TOOLS.filter((tool) => tool.category === category);
+      return `
+        <h2 class="section-label">${category}</h2>
+        <div class="tool-card-grid">${tools.map(toolTileHtml).join("")}</div>`;
+    })
     .join("");
 }

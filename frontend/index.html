@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://example.com/" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="stylesheet" href="/css/style.css?v=6" />
+  <link rel="stylesheet" href="/css/style.css?v=7" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +31,7 @@
       </a>
       <div class="header-controls">
         <nav class="main-nav" aria-label="Primary">
-          <a href="/" aria-current="page">Finance &amp; Money</a>
+          <a href="/" aria-current="page">All Calculators</a>
         </nav>
         <label class="visually-hidden" for="currency-select">Currency</label>
         <select id="currency-select" class="currency-select" data-currency-select></select>
@@ -105,8 +105,7 @@
         <a href="/home-loan-emi-calculator.html">Home Loan EMI Calculator</a>.
       </p>
 
-      <h2 class="section-label">All calculators</h2>
-      <div class="tool-card-grid" data-tool-grid></div>
+      <div data-tool-grid-grouped></div>
 
       <div class="ad-slot banner">Banner ad slot — 728×90</div>
     </div>
@@ -118,14 +117,14 @@
     </div>
   </footer>
 
-  <script src="/js/currencies.js?v=6" defer></script>
-  <script src="/js/currency.js?v=6" defer></script>
-  <script src="/js/calculator.js?v=6" defer></script>
-  <script src="/js/tools.js?v=6" defer></script>
+  <script src="/js/currencies.js?v=7" defer></script>
+  <script src="/js/currency.js?v=7" defer></script>
+  <script src="/js/calculator.js?v=7" defer></script>
+  <script src="/js/tools.js?v=7" defer></script>
   <script defer>
     document.addEventListener("DOMContentLoaded", () => {
       initEmiCalculator({ formId: "hub-emi-form", endpoint: "/api/car-loan/emi" });
-      renderToolGrid(document.querySelector("[data-tool-grid]"));
+      renderGroupedToolGrid(document.querySelector("[data-tool-grid-grouped]"));
     });
   </script>
 </body>
