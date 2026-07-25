@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Loan EMI Calculator — Estimate Your Monthly Payment</title>
+  <meta name="description" content="Calculate your home loan EMI instantly. Enter the loan amount, interest rate, and tenure in years or months to see your monthly installment, total interest, and repayment schedule." />
+  <link rel="canonical" href="https://example.com/home-loan-emi-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Home Loan EMI Calculator" />
+  <meta property="og:description" content="Calculate your home loan EMI instantly with a full month-by-month repayment schedule." />
+  <meta property="og:url" content="https://example.com/home-loan-emi-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css?v=7" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Home Loan EMI Calculator", "item": "https://example.com/home-loan-emi-calculator.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is home loan EMI calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "EMI is calculated using the reducing-balance formula: EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the loan amount, r is the monthly interest rate, and n is the number of monthly installments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What tenure should I choose for a home loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Longer tenures lower the monthly EMI but increase total interest paid. Try a few tenures in years or months to compare the trade-off before deciding."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include processing fees or taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This calculator estimates principal and interest only. Check with your lender for processing fees, insurance, and other charges."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
+        Loan EMI Calculators
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">All Calculators</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Home Loan EMI Calculator</h1>
+      <p>Find out your exact monthly home loan installment, total interest payable, and a full repayment schedule in seconds.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="container">
+      <div class="calculator-grid">
+        <div class="card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/><line x1="8" y1="19" x2="8" y2="19.01"/><line x1="12" y1="19" x2="16" y2="19"/></svg>
+            Loan details
+          </h2>
+          <form id="home-loan-form" novalidate>
+            <div class="field">
+              <label for="home-principal">Home price / loan amount</label>
+              <input type="number" id="home-principal" name="principal" min="1" step="1" value="4000000" required />
+            </div>
+            <div class="field">
+              <label for="home-rate">Annual interest rate (%) <span class="hint">e.g. 8.5</span></label>
+              <input type="number" id="home-rate" name="annual_rate" min="0.1" step="0.01" value="8.5" required />
+            </div>
+            <div class="field">
+              <label for="home-tenure">Loan tenure</label>
+              <div class="tenure-row">
+                <input type="number" id="home-tenure" name="tenure" min="1" step="1" value="20" required />
+                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                  <button type="button" data-tenure-unit="years" aria-pressed="true">Years</button>
+                  <button type="button" data-tenure-unit="months" aria-pressed="false">Months</button>
+                </div>
+              </div>
+              <input type="hidden" name="tenure_unit" value="years" />
+            </div>
+            <button type="submit" class="btn-primary">Calculate EMI</button>
+            <p class="error-message" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="card results" id="home-loan-form-results">
+          <h2>Your results</h2>
+          <div class="result-summary">
+            <div class="result-stat">
+              <div class="label">Monthly EMI</div>
+              <div class="value" data-field="emi">—</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Total interest</div>
+              <div class="value" data-field="total_interest">—</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Total payment</div>
+              <div class="value" data-field="total_payment">—</div>
+            </div>
+          </div>
+          <h3>Monthly repayment schedule</h3>
+          <div class="schedule-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Principal</th>
+                  <th>Interest</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot">Ad slot — 320×50</div>
+
+      <section class="info-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>How is home loan EMI calculated?</h3>
+          <p>EMI is calculated using the reducing-balance formula: EMI = P × r × (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1), where P is the loan amount, r is the monthly interest rate, and n is the number of monthly installments.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What tenure should I choose for a home loan?</h3>
+          <p>Longer tenures lower the monthly EMI but increase total interest paid. Try a few tenures in years or months to compare the trade-off before deciding.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this calculator include processing fees or taxes?</h3>
+          <p>No. This calculator estimates principal and interest only. Check with your lender for processing fees, insurance, and other charges.</p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h2 class="section-label">More calculators</h2>
+        <div class="tool-card-grid" data-tool-grid="home-loan-emi"></div>
+      </section>
+
+      <div class="ad-slot banner">Banner ad slot — 728×90</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Loan EMI Calculators. Figures are estimates for planning purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="/js/currencies.js?v=7" defer></script>
+  <script src="/js/currency.js?v=7" defer></script>
+  <script src="/js/calculator.js?v=7" defer></script>
+  <script src="/js/tools.js?v=7" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      initEmiCalculator({ formId: "home-loan-form", endpoint: "/api/home-loan/emi" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"), { exclude: "home-loan-emi" });
+    });
+  </script>
+</body>
+</html>
