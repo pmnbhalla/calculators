@@ -38,6 +38,18 @@ const TOOL_ICON_PATHS = {
     '<path d="M12 3c4 5 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 3-7 7-12z"/>',
   graduationCap:
     '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/>',
+  barChart:
+    '<line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/>',
+  box:
+    '<path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v9"/>',
+  paintRoller:
+    '<rect x="3" y="4" width="14" height="6" rx="1"/><line x1="8" y1="10" x2="8" y2="14"/><rect x="6" y="14" width="4" height="7" rx="1"/>',
+  grid:
+    '<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>',
+  target:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  briefcase:
+    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="2" y1="13" x2="22" y2="13"/>',
 };
 
 function toolIconSvg(name, size = 22) {
@@ -216,6 +228,33 @@ const CALCULATOR_TOOLS = [
     icon: "graduationCap",
     category: "Everyday & Utility",
     group: "Everyday & Utility",
+  },
+  {
+    slug: "cgpa",
+    title: "CGPA Calculator",
+    description: "Calculate your cumulative GPA across multiple semesters, weighted by credit hours.",
+    href: "/cgpa-calculator.html",
+    icon: "graduationCap",
+    category: "Education & Student",
+    group: "Education & Student",
+  },
+  {
+    slug: "scientific-calculator",
+    title: "Scientific & Graphing Calculator",
+    description: "A free scientific calculator with trig, log, and exponent functions, plus a graphing mode.",
+    href: "/scientific-calculator.html",
+    icon: "calculator",
+    category: "Education & Student",
+    group: "Education & Student",
+  },
+  {
+    slug: "statistics",
+    title: "Statistics Calculator",
+    description: "Calculate mean, median, mode, standard deviation, or fit a linear regression line.",
+    href: "/statistics-calculator.html",
+    icon: "barChart",
+    category: "Education & Student",
+    group: "Education & Student",
   },
 ];
 

@@ -88,6 +88,32 @@ async function submitJsonForm(form, endpoint, buildPayload, onSuccess, submitLab
   }
 }
 
+/**
+ * Generic Metric/Imperial toggle: relabels fields tagged [data-unit-label]
+ * using a per-page label map, rather than duplicating a field per unit
+ * system. Each category defines its own label map (different fields need
+ * relabeling on a health page vs. a construction page).
+ */
+function wireUnitToggleWithLabels(form, labelMap) {
+  const buttons = form.querySelectorAll("[data-unit-system]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      const system = btn.dataset.unitSystem;
+      form.querySelectorAll("[data-unit-label]").forEach((label) => {
+        const key = label.dataset.unitLabel;
+        if (labelMap[key]) label.textContent = labelMap[key][system];
+      });
+    });
+  });
+}
+
+function activeUnitSystem(form) {
+  const btn = form.querySelector('[data-unit-system][aria-pressed="true"]');
+  return btn ? btn.dataset.unitSystem : "metric";
+}
+
 function initEmiCalculator({ formId, endpoint }) {
   const form = document.getElementById(formId);
   if (!form) return;

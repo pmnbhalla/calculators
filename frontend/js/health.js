@@ -19,23 +19,7 @@ const UNIT_LABELS = {
 };
 
 function wireUnitToggle(form) {
-  const buttons = form.querySelectorAll("[data-unit-system]");
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
-      btn.setAttribute("aria-pressed", "true");
-      const system = btn.dataset.unitSystem;
-      form.querySelectorAll("[data-unit-label]").forEach((label) => {
-        const key = label.dataset.unitLabel;
-        if (UNIT_LABELS[key]) label.textContent = UNIT_LABELS[key][system];
-      });
-    });
-  });
-}
-
-function activeUnitSystem(form) {
-  const btn = form.querySelector('[data-unit-system][aria-pressed="true"]');
-  return btn ? btn.dataset.unitSystem : "metric";
+  wireUnitToggleWithLabels(form, UNIT_LABELS);
 }
 
 function toCm(value, system) {

@@ -202,7 +202,9 @@ a {
 }
 
 .field input[type="number"],
-.field select {
+.field input[type="text"],
+.field select,
+.field textarea {
   width: 100%;
   padding: 12px 14px;
   border: 0.5px solid var(--color-border);
@@ -213,8 +215,15 @@ a {
   color: var(--color-text);
 }
 
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
 .field input[type="number"]:focus,
-.field select:focus {
+.field input[type="text"]:focus,
+.field select:focus,
+.field textarea:focus {
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
@@ -266,14 +275,16 @@ a {
   background: var(--color-bg-accent);
 }
 
-.gpa-rows {
+.gpa-rows,
+.data-rows {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 16px;
 }
 
-.gpa-row {
+.gpa-row,
+.data-row {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -290,7 +301,8 @@ a {
   color: var(--color-text);
 }
 
-.gpa-row input {
+.gpa-row input,
+.data-row input {
   flex: 1;
   padding: 10px 12px;
   border: 0.5px solid var(--color-border);
@@ -301,7 +313,8 @@ a {
   color: var(--color-text);
 }
 
-.gpa-row .btn-icon {
+.gpa-row .btn-icon,
+.data-row .btn-icon {
   width: 32px;
   height: 32px;
   margin-top: 0;
@@ -589,4 +602,71 @@ h2.section-label {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.calc-display {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 16px;
+  background: var(--color-bg);
+  border: 0.5px solid var(--color-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  min-height: 1.5em;
+  word-break: break-all;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.calc-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin: 8px 0 0;
+}
+
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.calc-keypad button {
+  padding: 14px 0;
+  border: 0.5px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calc-keypad button:hover {
+  background: var(--color-bg-accent);
+}
+
+.calc-keypad button[data-calc-key="equals"] {
+  background: var(--color-primary);
+  color: #fff;
+  grid-column: span 2;
+}
+
+.calc-keypad button[data-calc-key="clear"] {
+  color: #b91c1c;
+}
+
+.graph-svg-wrap {
+  background: var(--color-surface-2);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.graph-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
