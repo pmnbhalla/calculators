@@ -64,9 +64,14 @@ This is a local-machine-only workaround — real deployments won't need it.
 ## Project layout
 
 ```
+index.html               # hub / entry point -- deliberately at the project
+                          # root, not inside frontend/, so it's the obvious
+                          # top-level file when browsing the repo
 backend/
   app/
-    main.py               # FastAPI app, mounts frontend + API
+    main.py               # FastAPI app: explicit "/" and "/index.html"
+                           # routes serve the root index.html; everything
+                           # else is mounted from frontend/ as static files
     emi.py                 # shared EMI calculation logic (loans + mortgage)
     mortgage.py             # mortgage math (wraps emi.py + PITI/HOA)
     compound_interest.py    # lump-sum compound interest math
@@ -83,7 +88,6 @@ backend/
       geo.py           # /api/geo/currency
   requirements.txt
 frontend/
-  index.html                        # hub: embedded quick calculator + directory
   car-loan-emi-calculator.html
   home-loan-emi-calculator.html
   personal-loan-emi-calculator.html
@@ -92,6 +96,7 @@ frontend/
   sip-calculator.html
   retirement-calculator.html
   currency-converter.html
+  ... (every other calculator page; see js/tools.js for the full list)
   css/style.css
   js/calculator.js         # shared EMI-style form/results wiring
   js/mortgage.js            # mortgage-specific wiring
