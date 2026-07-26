@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scientific &amp; Graphing Calculator — Online, Free</title>
+  <meta name="description" content="A free online scientific calculator with trig, log, and exponent functions, plus a graphing mode to plot any function of x." />
+  <link rel="canonical" href="https://example.com/scientific-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Scientific &amp; Graphing Calculator" />
+  <meta property="og:description" content="A free online scientific calculator with a graphing mode." />
+  <meta property="og:url" content="https://example.com/scientific-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css?v=10" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Scientific Calculator", "item": "https://example.com/scientific-calculator.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What functions does the calculator support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Basic arithmetic, powers, sin/cos/tan and their inverses, square root, natural log (ln) and base-10 log (log), exponential (exp), absolute value, and the constants pi and e."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the graphing mode work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter a function of x, such as sin(x) or x^2 - 3, plus an x range, and it plots the curve by sampling 300 points across that range."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
+        Loan EMI Calculators
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">All Calculators</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Scientific &amp; Graphing Calculator</h1>
+      <p>A free scientific calculator with trig, log, and exponent functions, plus a graphing mode to plot any function of x.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="container">
+      <div id="scientific-calculator" style="max-width: 480px; margin: 0 auto;">
+        <div class="card">
+          <div class="field">
+            <div class="unit-toggle" role="group" aria-label="Calculator mode" style="width: 100%;">
+              <button type="button" data-calc-mode="calculator" aria-pressed="true" style="flex: 1;">Calculator</button>
+              <button type="button" data-calc-mode="grapher" aria-pressed="false" style="flex: 1;">Grapher</button>
+            </div>
+          </div>
+
+          <div data-calc-panel="calculator">
+            <div class="calc-display" data-calc-display>0</div>
+            <p class="calc-error" data-calc-error></p>
+            <div class="calc-keypad">
+              <button type="button" data-calc-key="(">(</button>
+              <button type="button" data-calc-key=")">)</button>
+              <button type="button" data-calc-key="^">^</button>
+              <button type="button" data-calc-key="clear">C</button>
+              <button type="button" data-calc-key="back">⌫</button>
+
+              <button type="button" data-calc-key="sin(">sin</button>
+              <button type="button" data-calc-key="cos(">cos</button>
+              <button type="button" data-calc-key="tan(">tan</button>
+              <button type="button" data-calc-key="sqrt(">√</button>
+              <button type="button" data-calc-key="log(">log</button>
+
+              <button type="button" data-calc-key="7">7</button>
+              <button type="button" data-calc-key="8">8</button>
+              <button type="button" data-calc-key="9">9</button>
+              <button type="button" data-calc-key="/">÷</button>
+              <button type="button" data-calc-key="ln(">ln</button>
+
+              <button type="button" data-calc-key="4">4</button>
+              <button type="button" data-calc-key="5">5</button>
+              <button type="button" data-calc-key="6">6</button>
+              <button type="button" data-calc-key="*">×</button>
+              <button type="button" data-calc-key="pi">π</button>
+
+              <button type="button" data-calc-key="1">1</button>
+              <button type="button" data-calc-key="2">2</button>
+              <button type="button" data-calc-key="3">3</button>
+              <button type="button" data-calc-key="-">&minus;</button>
+              <button type="button" data-calc-key="e">e</button>
+
+              <button type="button" data-calc-key="0">0</button>
+              <button type="button" data-calc-key=".">.</button>
+              <button type="button" data-calc-key="equals">=</button>
+              <button type="button" data-calc-key="+">+</button>
+            </div>
+          </div>
+
+          <div data-calc-panel="grapher" style="display: none;">
+            <form novalidate>
+              <div class="field">
+                <label for="graph-expression">f(x) =</label>
+                <input type="text" id="graph-expression" name="expression" value="sin(x)" />
+              </div>
+              <div class="tenure-row">
+                <div class="field" style="flex: 1; margin-bottom: 0;">
+                  <label for="graph-xmin">Min x</label>
+                  <input type="number" id="graph-xmin" name="x_min" value="-10" step="any" />
+                </div>
+                <div class="field" style="flex: 1; margin-bottom: 0;">
+                  <label for="graph-xmax">Max x</label>
+                  <input type="number" id="graph-xmax" name="x_max" value="10" step="any" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top: 20px;">Plot</button>
+              <p class="calc-error" data-calc-error></p>
+            </form>
+            <div class="graph-svg-wrap">
+              <svg data-graph-svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot">Ad slot — 320×50</div>
+
+      <section class="info-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>What functions does the calculator support?</h3>
+          <p>Basic arithmetic, powers, sin/cos/tan, square root, natural log (ln) and base-10 log (log), exponential (exp), absolute value, and the constants π and e.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the graphing mode work?</h3>
+          <p>Enter a function of x, such as sin(x) or x^2 - 3, plus an x range, and it plots the curve by sampling 300 points across that range.</p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h2 class="section-label">More calculators</h2>
+        <div class="tool-card-grid" data-tool-grid="scientific-calculator"></div>
+      </section>
+
+      <div class="ad-slot banner">Banner ad slot — 728×90</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Loan EMI Calculators. Figures are estimates for planning purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="/js/currencies.js?v=10" defer></script>
+  <script src="/js/currency.js?v=10" defer></script>
+  <script src="/js/calculator.js?v=10" defer></script>
+  <script src="/js/scientific-calculator.js?v=10" defer></script>
+  <script src="/js/tools.js?v=10" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      initScientificCalculator({ formId: "scientific-calculator" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"), { exclude: "scientific-calculator" });
+    });
+  </script>
+</body>
+</html>
