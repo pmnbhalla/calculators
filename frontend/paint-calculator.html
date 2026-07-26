@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paint Calculator — How Much Paint Do You Need?</title>
+  <meta name="description" content="Calculate how much paint you need based on wall area, number of coats, and coverage rate." />
+  <link rel="canonical" href="https://example.com/paint-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Paint Calculator" />
+  <meta property="og:description" content="Calculate how much paint you need for your project." />
+  <meta property="og:url" content="https://example.com/paint-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css?v=11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Paint Calculator", "item": "https://example.com/paint-calculator.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is paint quantity calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "(Area x number of coats) / coverage rate. The default coverage rate is about 10 square meters per liter, but check your paint can's label and adjust if different."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I subtract doors and windows from the area?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For accuracy, enter the net wall area (total wall area minus doors, windows, and other openings you won't paint)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
+        Loan EMI Calculators
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">All Calculators</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Paint Calculator</h1>
+      <p>Estimate how much paint you need based on wall area, number of coats, and coverage rate.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="container">
+      <div class="calculator-grid">
+        <div class="card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="6" rx="1"/><line x1="8" y1="10" x2="8" y2="14"/><rect x="6" y="14" width="4" height="7" rx="1"/></svg>
+            Project details
+          </h2>
+          <form id="paint-form" novalidate>
+            <div class="field">
+              <label>Units</label>
+              <div class="unit-toggle" role="group" aria-label="Unit system">
+                <button type="button" data-unit-system="metric" aria-pressed="true">Metric</button>
+                <button type="button" data-unit-system="imperial" aria-pressed="false">Imperial</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="paint-area" data-unit-label="area">Wall area (m²) <span class="hint">net of doors/windows</span></label>
+              <input type="number" id="paint-area" name="area" min="0.1" step="0.1" value="40" required />
+            </div>
+            <div class="field">
+              <label for="paint-coats">Number of coats</label>
+              <input type="number" id="paint-coats" name="coats" min="1" max="5" step="1" value="2" required />
+            </div>
+            <div class="field">
+              <label for="paint-coverage">Coverage (m² per liter) <span class="hint">check your paint can</span></label>
+              <input type="number" id="paint-coverage" name="coverage" min="1" max="50" step="0.5" value="10" required />
+            </div>
+            <button type="submit" class="btn-primary">Calculate</button>
+            <p class="error-message" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="card results" id="paint-form-results">
+          <h2>Your results</h2>
+          <div class="result-headline">
+            <div class="label">Paint needed</div>
+            <div class="value" data-field="liters_needed">—</div>
+          </div>
+          <div class="result-breakdown">
+            <div class="row"><span>In gallons</span><span data-field="gallons_needed">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot">Ad slot — 320×50</div>
+
+      <section class="info-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>How is paint quantity calculated?</h3>
+          <p>(Area × number of coats) / coverage rate. The default coverage rate is about 10 square meters per liter, but check your paint can's label and adjust if different.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I subtract doors and windows from the area?</h3>
+          <p>For accuracy, enter the net wall area (total wall area minus doors, windows, and other openings you won't paint).</p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h2 class="section-label">More calculators</h2>
+        <div class="tool-card-grid" data-tool-grid="paint"></div>
+      </section>
+
+      <div class="ad-slot banner">Banner ad slot — 728×90</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Loan EMI Calculators. Figures are estimates for planning purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="/js/currencies.js?v=11" defer></script>
+  <script src="/js/currency.js?v=11" defer></script>
+  <script src="/js/calculator.js?v=11" defer></script>
+  <script src="/js/construction.js?v=11" defer></script>
+  <script src="/js/tools.js?v=11" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      initPaintCalculator({ formId: "paint-form", endpoint: "/api/construction/paint" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"), { exclude: "paint" });
+    });
+  </script>
+</body>
+</html>

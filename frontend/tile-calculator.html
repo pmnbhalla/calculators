@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tile Calculator — How Many Tiles Do You Need?</title>
+  <meta name="description" content="Calculate how many tiles and boxes you need for a room, including a wastage allowance for cuts and breakage." />
+  <link rel="canonical" href="https://example.com/tile-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tile Calculator" />
+  <meta property="og:description" content="Calculate how many tiles and boxes you need for a room." />
+  <meta property="og:url" content="https://example.com/tile-calculator.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css?v=11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Tile Calculator", "item": "https://example.com/tile-calculator.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many tiles should I add for wastage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "10% is a common default for a simple layout. Complex layouts, diagonal patterns, or a first-time DIY job often warrant 15-20% to cover cuts and breakage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the number of tiles calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Room area plus your wastage percentage, divided by the area of a single tile, rounded up to a whole tile."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">%</text></svg>
+        Loan EMI Calculators
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">All Calculators</a>
+        </nav>
+        <label class="visually-hidden" for="currency-select">Currency</label>
+        <select id="currency-select" class="currency-select" data-currency-select></select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Tile Calculator</h1>
+      <p>Estimate how many tiles and boxes you need for a room, including a wastage allowance.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="container">
+      <div class="calculator-grid">
+        <div class="card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+            Room &amp; tile size
+          </h2>
+          <form id="tile-form" novalidate>
+            <div class="field">
+              <label>Units</label>
+              <div class="unit-toggle" role="group" aria-label="Unit system">
+                <button type="button" data-unit-system="metric" aria-pressed="true">Metric</button>
+                <button type="button" data-unit-system="imperial" aria-pressed="false">Imperial</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tile-room-length" data-unit-label="room_length">Room length (m)</label>
+              <input type="number" id="tile-room-length" name="room_length" min="0.1" step="0.01" value="5" required />
+            </div>
+            <div class="field">
+              <label for="tile-room-width" data-unit-label="room_width">Room width (m)</label>
+              <input type="number" id="tile-room-width" name="room_width" min="0.1" step="0.01" value="4" required />
+            </div>
+            <div class="field">
+              <label for="tile-length" data-unit-label="tile_length">Tile length (cm)</label>
+              <input type="number" id="tile-length" name="tile_length" min="1" step="0.5" value="60" required />
+            </div>
+            <div class="field">
+              <label for="tile-width" data-unit-label="tile_width">Tile width (cm)</label>
+              <input type="number" id="tile-width" name="tile_width" min="1" step="0.5" value="60" required />
+            </div>
+            <div class="field">
+              <label for="tile-wastage">Wastage (%)</label>
+              <input type="number" id="tile-wastage" name="wastage" min="0" max="50" step="1" value="10" required />
+            </div>
+            <div class="field">
+              <label for="tile-per-box">Tiles per box <span class="hint">optional</span></label>
+              <input type="number" id="tile-per-box" name="tiles_per_box" min="1" step="1" value="4" />
+            </div>
+            <button type="submit" class="btn-primary">Calculate</button>
+            <p class="error-message" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="card results" id="tile-form-results">
+          <h2>Your results</h2>
+          <div class="result-headline">
+            <div class="label">Tiles needed</div>
+            <div class="value" data-field="tiles_needed">—</div>
+          </div>
+          <div class="result-breakdown">
+            <div class="row"><span>Area with wastage</span><span data-field="area_with_wastage_m2">—</span></div>
+            <div class="row"><span>Boxes needed</span><span data-field="boxes_needed">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot">Ad slot — 320×50</div>
+
+      <section class="info-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>How many tiles should I add for wastage?</h3>
+          <p>10% is a common default for a simple layout. Complex layouts, diagonal patterns, or a first-time DIY job often warrant 15-20% to cover cuts and breakage.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is the number of tiles calculated?</h3>
+          <p>Room area plus your wastage percentage, divided by the area of a single tile, rounded up to a whole tile.</p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h2 class="section-label">More calculators</h2>
+        <div class="tool-card-grid" data-tool-grid="tile"></div>
+      </section>
+
+      <div class="ad-slot banner">Banner ad slot — 728×90</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Loan EMI Calculators. Figures are estimates for planning purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="/js/currencies.js?v=11" defer></script>
+  <script src="/js/currency.js?v=11" defer></script>
+  <script src="/js/calculator.js?v=11" defer></script>
+  <script src="/js/construction.js?v=11" defer></script>
+  <script src="/js/tools.js?v=11" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      initTileCalculator({ formId: "tile-form", endpoint: "/api/construction/tile" });
+      renderToolGrid(document.querySelector("[data-tool-grid]"), { exclude: "tile" });
+    });
+  </script>
+</body>
+</html>
