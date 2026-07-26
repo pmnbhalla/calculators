@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.responses import Response
 from starlette.types import Scope
 
-from app.routers import credit_card, currency, geo, health, investing, loans, mortgage, retirement
+from app.routers import credit_card, currency, everyday, geo, health, investing, loans, mortgage, retirement
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
 
@@ -20,6 +20,7 @@ app.include_router(retirement.router)
 app.include_router(currency.router)
 app.include_router(credit_card.router)
 app.include_router(health.router)
+app.include_router(everyday.router)
 
 
 class CachedStaticFiles(StaticFiles):

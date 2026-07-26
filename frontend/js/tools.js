@@ -36,6 +36,8 @@ const TOOL_ICON_PATHS = {
     '<rect x="3" y="7" width="18" height="10" rx="2"/><line x1="7" y1="7" x2="7" y2="11"/><line x1="11" y1="7" x2="11" y2="11"/><line x1="15" y1="7" x2="15" y2="11"/><line x1="19" y1="7" x2="19" y2="11"/>',
   droplet:
     '<path d="M12 3c4 5 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 3-7 7-12z"/>',
+  graduationCap:
+    '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/>',
 };
 
 function toolIconSvg(name, size = 22) {
@@ -169,6 +171,51 @@ const CALCULATOR_TOOLS = [
     icon: "droplet",
     category: "Health & Fitness",
     group: "Health & Fitness",
+  },
+  {
+    slug: "percentage",
+    title: "Percentage Calculator",
+    description: "Calculate percent of a value, what percent one value is of another, or percentage change.",
+    href: "/percentage-calculator.html",
+    icon: "percentBadge",
+    category: "Everyday & Utility",
+    group: "Everyday & Utility",
+  },
+  {
+    slug: "age",
+    title: "Age Calculator",
+    description: "Calculate your exact age in years, months, and days from your date of birth.",
+    href: "/age-calculator.html",
+    icon: "calendar",
+    category: "Everyday & Utility",
+    group: "Everyday & Utility",
+  },
+  {
+    slug: "date-diff",
+    title: "Date Difference Calculator",
+    description: "Calculate the exact difference in years, months, and days between two dates.",
+    href: "/date-difference-calculator.html",
+    icon: "calendar",
+    category: "Everyday & Utility",
+    group: "Everyday & Utility",
+  },
+  {
+    slug: "unit-converter",
+    title: "Unit Converter",
+    description: "Convert between length, weight, and temperature units instantly.",
+    href: "/unit-converter.html",
+    icon: "swap",
+    category: "Everyday & Utility",
+    group: "Everyday & Utility",
+  },
+  {
+    slug: "gpa",
+    title: "GPA Calculator",
+    description: "Calculate your weighted GPA from your course grades and credit hours.",
+    href: "/gpa-calculator.html",
+    icon: "graduationCap",
+    category: "Everyday & Utility",
+    group: "Everyday & Utility",
   },
 ];
 

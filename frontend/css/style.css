@@ -266,6 +266,67 @@ a {
   background: var(--color-bg-accent);
 }
 
+.gpa-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gpa-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gpa-row select {
+  flex: 2;
+  padding: 10px 12px;
+  border: 0.5px solid var(--color-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.gpa-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 0.5px solid var(--color-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.gpa-row .btn-icon {
+  width: 32px;
+  height: 32px;
+  margin-top: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0.5px dashed var(--color-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 20px;
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-accent);
+}
+
 .unit-toggle button {
   border: none;
   background: var(--color-bg);

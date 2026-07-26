@@ -53,6 +53,41 @@ function renderScheduleTable(tbody, schedule) {
   tbody.appendChild(fragment);
 }
 
+/**
+ * Generic "submit a form as JSON, show errors, restore the button label"
+ * helper for calculators whose form fields don't map 1:1 onto the request
+ * body (health & everyday calculators build a custom payload object).
+ */
+async function submitJsonForm(form, endpoint, buildPayload, onSuccess, submitLabel) {
+  const errorEl = form.querySelector(".error-message");
+  const submitBtn = form.querySelector('button[type="submit"]');
+  errorEl.textContent = "";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Calculating…";
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildPayload()),
+    });
+
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new Error(apiErrorMessage(body));
+    }
+
+    onSuccess(await response.json());
+    return true;
+  } catch (err) {
+    errorEl.textContent = err.message;
+    return false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitLabel;
+  }
+}
+
 function initEmiCalculator({ formId, endpoint }) {
   const form = document.getElementById(formId);
   if (!form) return;

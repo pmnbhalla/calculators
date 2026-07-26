@@ -46,36 +46,6 @@ function toKg(value, system) {
   return system === "imperial" ? Number(value) * LB_TO_KG : Number(value);
 }
 
-async function submitHealthForm(form, endpoint, buildPayload, onSuccess, submitLabel) {
-  const errorEl = form.querySelector(".error-message");
-  const submitBtn = form.querySelector('button[type="submit"]');
-  errorEl.textContent = "";
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Calculating…";
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildPayload()),
-    });
-
-    if (!response.ok) {
-      const body = await response.json().catch(() => null);
-      throw new Error(apiErrorMessage(body));
-    }
-
-    onSuccess(await response.json());
-  } catch (err) {
-    errorEl.textContent = err.message;
-    return false;
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = submitLabel;
-  }
-  return true;
-}
-
 // ---------------------------------------------------------------------------
 // BMI
 // ---------------------------------------------------------------------------
@@ -89,7 +59,7 @@ function initBmiCalculator({ formId, endpoint }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const system = activeUnitSystem(form);
-    submitHealthForm(
+    submitJsonForm(
       form,
       endpoint,
       () => ({
@@ -127,7 +97,7 @@ function initTdeeCalculator({ formId, endpoint }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const system = activeUnitSystem(form);
-    submitHealthForm(
+    submitJsonForm(
       form,
       endpoint,
       () => ({
@@ -168,7 +138,7 @@ function initPregnancyCalculator({ formId, endpoint }) {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    submitHealthForm(
+    submitJsonForm(
       form,
       endpoint,
       () => ({
@@ -221,7 +191,7 @@ function initBodyFatCalculator({ formId, endpoint }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const system = activeUnitSystem(form);
-    submitHealthForm(
+    submitJsonForm(
       form,
       endpoint,
       () => ({
@@ -259,7 +229,7 @@ function initWaterIntakeCalculator({ formId, endpoint }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const system = activeUnitSystem(form);
-    submitHealthForm(
+    submitJsonForm(
       form,
       endpoint,
       () => ({
