@@ -131,3 +131,21 @@ frontend/
   manual `?v=N` cache-busting query string in each HTML file. Bump the `v`
   value whenever you change a shared CSS/JS file, or returning visitors
   won't see the update for a year.
+
+### Deploying via cPanel ("Setup Python App" / Passenger)
+
+`passenger_wsgi.py` and a root-level `requirements.txt` (which just points
+at `backend/requirements.txt`) exist specifically for this. Field values:
+
+| cPanel field | Value |
+|---|---|
+| Application root | Wherever you upload the project files, e.g. `calculators` |
+| Application URL | Your domain/subdomain/path |
+| Application startup file | `passenger_wsgi.py` |
+| Application Entry point | `application` |
+| Passenger log file | Auto-assigned by cPanel; check there first if the app won't start |
+
+This app is ASGI (FastAPI/Starlette). Passenger 6.0+ auto-detects an ASGI
+callable assigned to `application` and serves it directly. If your host's
+Passenger predates 6.0, see the comment at the top of `passenger_wsgi.py`
+for the `a2wsgi` adapter fallback.
