@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
-from starlette.responses import Response
+from starlette.responses import FileResponse, Response
 from starlette.types import Scope
 
 from app.routers import (
@@ -22,7 +22,9 @@ from app.routers import (
     retirement,
 )
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+ROOT_INDEX_HTML = PROJECT_ROOT / "index.html"
 
 app = FastAPI(title="Loan EMI Calculators", docs_url="/api/docs", openapi_url="/api/openapi.json")
 app.add_middleware(GZipMiddleware, minimum_size=500)
@@ -39,6 +41,16 @@ app.include_router(education.router)
 app.include_router(construction.router)
 app.include_router(realestate.router)
 app.include_router(business.router)
+
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
+def serve_home() -> FileResponse:
+    """The entry point lives at the project root (not inside frontend/), so
+    it's the obvious top-level file when browsing the repo -- everything it
+    links to (other pages, /js/*, /css/*) still resolves through the
+    frontend/ static mount below, since only this one file moved."""
+    return FileResponse(ROOT_INDEX_HTML, headers={"Cache-Control": "no-cache"})
 
 
 class CachedStaticFiles(StaticFiles):
